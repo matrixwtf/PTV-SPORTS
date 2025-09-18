@@ -1,0 +1,277 @@
+<!DOCTYPE html>  
+<html lang="en">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>PTV SPORTS LIVE</title>  
+    <style>  
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&family=Montserrat:wght@500;700&display=swap');  
+  
+        body {  
+            margin: 0;  
+            font-family: "Poppins", sans-serif;  
+            background: linear-gradient(135deg, #0f172a, #1e293b, #111827);  
+            color: white;  
+            text-align: center;  
+            min-height: 100vh;  
+            display: flex;  
+            flex-direction: column;  
+            justify-content: center;  
+            overflow-x: hidden;  
+        }  
+  
+        .page-section {  
+            display: none;  
+            min-height: 100vh;  
+            flex-direction: column;  
+            justify-content: center;  
+            align-items: center;  
+            padding: 20px;  
+            box-sizing: border-box;  
+        }  
+  
+        .landing-page {  
+            display: flex;  
+        }  
+  
+        .cta-button {  
+            display: inline-block;  
+            padding: 15px 40px;  
+            font-size: 1.2rem;  
+            font-weight: bold;  
+            color: white;  
+            background: linear-gradient(45deg, #ec4899, #8b5cf6, #38bdf8, #ec4899);  
+            background-size: 400% 400%;  
+            border: none;  
+            border-radius: 50px;  
+            text-decoration: none;  
+            cursor: pointer;  
+            position: relative;  
+            overflow: hidden;  
+            z-index: 1;  
+            transition: all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);  
+            box-shadow: 0 10px 30px rgba(139, 92, 246, 0.6);  
+            animation: gradientShift 15s ease infinite;  
+        }  
+  
+        @keyframes gradientShift {  
+            0% { background-position: 0% 50%; }  
+            50% { background-position: 100% 50%; }  
+            100% { background-position: 0% 50%; }  
+        }  
+  
+        .cta-button:hover {  
+            transform: translateY(-5px) scale(1.05);  
+            box-shadow: 0 15px 40px rgba(139, 92, 246, 0.8);  
+        }  
+  
+        .landing-page header {  
+            text-align: center;  
+            padding: 50px 20px;  
+            animation: fadeIn 1s ease-in-out;  
+        }  
+  
+        .landing-page h1 {  
+            font-size: 3rem;  
+            color: #38bdf8;  
+            margin-bottom: 10px;  
+        }  
+  
+        .section-card {  
+            background: rgba(255, 255, 255, 0.05);  
+            backdrop-filter: blur(10px);  
+            border-radius: 15px;  
+            padding: 25px;  
+            margin: 20px auto;  
+            max-width: 600px;  
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);  
+            text-align: left;  
+            border: 1px solid rgba(255, 255, 255, 0.1);  
+        }  
+  
+        .live-stream-page {  
+            position: relative;  
+            display: none;  
+            padding: 0;  
+            animation: slideIn 0.8s ease-out;  
+        }  
+  
+        .video-container {  
+            width: 95%;  
+            max-width: 900px;  
+            margin: 25px auto;  
+            border-radius: 20px;  
+            background: rgba(255, 255, 255, 0.05);  
+            box-shadow: 0 0 40px rgba(56, 189, 248, 0.8);  
+            backdrop-filter: blur(12px);  
+            overflow: hidden;  
+            border: 2px solid #38bdf8;  
+            position: relative;  
+            z-index: 1;  
+        }  
+  
+        video {  
+            width: 100%;  
+            height: auto;  
+            aspect-ratio: 16/9;  
+            border-radius: 15px;  
+            display: block;  
+            background: black;  
+        }  
+  
+        .live-stream-page h2 {  
+            margin-top: 25px;  
+            font-size: 1.6rem;  
+            font-weight: 700;  
+            color: #38bdf8;  
+        }  
+  
+        /* Multi-color loop for WhatsApp word only */  
+        .color-change {  
+            display: inline-block;  
+            animation: colorLoop 3s linear infinite;  
+        }  
+  
+        @keyframes colorLoop {  
+            0%   { color: #f87171; }  
+            20%  { color: #fbbf24; }  
+            40%  { color: #34d399; }  
+            60%  { color: #60a5fa; }  
+            80%  { color: #a78bfa; }  
+            100% { color: #f87171; }  
+        }  
+  
+        .btn {  
+            display: inline-block;  
+            padding: 15px 35px;  
+            margin: 15px;  
+            font-size: 1.2rem;  
+            border-radius: 50px;  
+            text-decoration: none;  
+            font-weight: bold;  
+            color: white;  
+            transition: all 0.4s ease;  
+            position: relative;  
+            overflow: hidden;  
+        }  
+  
+        .btn:hover {  
+            transform: scale(1.05);  
+        }  
+  
+        @keyframes fadeIn {  
+            from { opacity: 0; transform: translateY(20px); }  
+            to { opacity: 1; transform: translateY(0); }  
+        }  
+  
+        @keyframes slideIn {  
+            from { transform: scale(0.9) translateY(50px); opacity: 0; }  
+            to { transform: scale(1) translateY(0); opacity: 1; }  
+        }  
+  
+        .faq-item { background: rgba(255, 255, 255, 0.05); border-radius: 10px; padding: 15px 20px; margin-bottom: 15px; text-align: left; }  
+        .faq-item h3 { margin: 0; font-size: 1.2rem; color: #fff; }  
+        .faq-item p { color: #94a3b8; margin-top: 10px; }  
+        .section-card p, .section-card li { color: #94a3b8; line-height: 1.6; }  
+        .section-card ul { list-style: none; padding: 0; text-align: left; }  
+        .section-card li { padding: 8px 0; display: flex; align-items: center; }  
+        .section-card li::before { content: "✔️"; color: #22c55e; font-size: 1.2rem; margin-right: 10px; }  
+        .whatsapp { background: linear-gradient(135deg, #22c55e, #16a34a); box-shadow: 0 0 25px rgba(34,197,94,0.7); }  
+        .instagram { background: linear-gradient(135deg, #ec4899, #db2777); box-shadow: 0 0 25px rgba(236,72,153,0.7); }  
+        footer { margin-top: 30px; font-size: 1rem; color: #94a3b8; padding-bottom: 25px; font-weight: 600; }  
+    </style>  
+</head>  
+<body>  
+  
+    <div class="page-section landing-page">  
+        <header>  
+            <h1>PTV SPORTS LIVE</h1>  
+            <p>Your one-stop destination for live sports and cricket updates.</p>  
+            <button class="cta-button" onclick="showLiveStream()">Go to Live Match</button>  
+        </header>  
+  
+        <main>  
+            <section class="section-card">  
+                <h2>Why Watch PTV Sports Live?</h2>  
+                <p>Stay updated with every ball and every wicket! Our platform offers fast and reliable access to PTV Sports live stream so you never miss a moment of the game.</p>  
+                <ul>  
+                    <li>Catch live matches and events instantly</li>  
+                    <li>Get real-time score updates and highlights</li>  
+                    <li>Enjoy seamless streaming without interruptions</li>  
+                </ul>  
+            </section>  
+  
+            <section class="section-card">  
+                <h2>Key Features</h2>  
+                <div>  
+                    <h3><span class="icon">⚡</span> Instant Streaming</h3>  
+                    <p>Get instant access to live matches without any delays or waiting periods.</p>  
+                </div>  
+                <div>  
+                    <h3><span class="icon">🔒</span> Secure & Private</h3>  
+                    <p>Our platform ensures a secure streaming environment for all users.</p>  
+                </div>  
+                <div>  
+                    <h3><span class="icon">🌐</span> Global Access</h3>  
+                    <p>Watch your favorite sports from anywhere in the world.</p>  
+                </div>  
+            </section>  
+  
+            <section class="section-card">  
+                <h2>Frequently Asked Questions</h2>  
+                <div class="faq-item">  
+                    <h3>Is this service free to use?</h3>  
+                    <p>Yes, our basic streaming service is completely free for all users. We also offer premium features for an enhanced experience.</p>  
+                </div>  
+                <div class="faq-item">  
+                    <h3>What is the streaming quality?</h3>  
+                    <p>We provide high-quality, adaptive streaming that adjusts to your internet speed for the best viewing experience.</p>  
+                </div>  
+                <div class="faq-item">  
+                    <h3>Do I need to sign up?</h3>  
+                    <p>No, you do not need to sign up. Just visit our page and start watching instantly.</p>  
+                </div>  
+            </section>  
+        </main>  
+    </div>  
+  
+    <div class="page-section live-stream-page">  
+        <div class="video-container">  
+            <video id="live" controls autoplay></video>  
+        </div>  
+  
+        <h2> Developed & Created By <span class="color-change">ɪᴍᴀᴅ ᴀʟɪ - ᴀɪ ᴇɴɢɪɴᴇᴇʀ</span></h2>  
+  
+        <a href="https://whatsapp.com/channel/0029Vaq4PRsD38CJKXzwmb42" target="_blank" class="btn whatsapp">  
+            <span>📲 Join WhatsApp Channel</span>  
+        </a>  
+  
+        <a href="https://instagram.com/imadalidir" target="_blank" class="btn instagram">  
+            <span>📷 Follow on Instagram</span>  
+        </a>  
+  
+        <footer>⚡ Powered by IMAD ALI - IMMU MD ⚡</footer>  
+    </div>  
+  
+    <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>  
+    <script>  
+        const video = document.getElementById('live');  
+        const videoSrc = "https://cdn07isb.tamashaweb.com:8087/YlUHeDQb7a/189M/playlist.m3u8";  
+  
+        function showLiveStream() {  
+            document.querySelector('.landing-page').style.display = 'none';  
+            document.querySelector('.live-stream-page').style.display = 'flex';  
+              
+            if (Hls.isSupported()) {  
+                const hls = new Hls();  
+                hls.loadSource(videoSrc);  
+                hls.attachMedia(video);  
+            } else if (video.canPlayType('application/vnd.apple.mpegurl')) {  
+                video.src = videoSrc;  
+            } else {  
+                alert("Your browser does not support HLS streaming.");  
+            }  
+        }  
+    </script>  
+</body>  
+</html>
